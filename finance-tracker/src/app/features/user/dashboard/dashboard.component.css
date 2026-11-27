@@ -1,0 +1,39 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.chart-card { padding: 20px; }
+.chart-card h3 { margin: 0 0 16px; font-size: 15px; }
+.chart-box { height: 260px; }
+.empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 40px 0; }
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+}
+.bottom-grid .card { padding: 20px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-header h3 { margin: 0; font-size: 15px; }
+.link { color: var(--primary); font-size: 13px; font-weight: 600; }
+
+.goal-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.goal-row:last-child { border-bottom: none; }
+.goal-info { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+.goal-amount { color: var(--text-muted); }
+.progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .charts-grid, .bottom-grid { grid-template-columns: 1fr; }
+}

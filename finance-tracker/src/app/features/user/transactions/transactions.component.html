@@ -1,0 +1,77 @@
+<div class="toolbar">
+  <div class="filters">
+    <button class="chip" [class.active]="filterType() === 'all'" (click)="filterType.set('all')">All</button>
+    <button class="chip" [class.active]="filterType() === 'income'" (click)="filterType.set('income')">Income</button>
+    <button class="chip" [class.active]="filterType() === 'expense'" (click)="filterType.set('expense')">Expense</button>
+  </div>
+  <button class="btn btn-primary" (click)="openAdd()">+ Add transaction</button>
+</div>
+
+<div class="card">
+  <table *ngIf="list().length; else empty">
+    <thead>
+      <tr>
+        <th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of list()">
+        <td>{{ t.date | date: 'MMM d, y' }}</td>
+        <td><span [class]="t.type === 'income' ? 'pill pill-income' : 'pill pill-expense'">{{ t.type }}</span></td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.note || '—' }}</td>
+        <td>{{ t.type === 'income' ? '+' : '-' }}{{ fmt(t.amount) }}</td>
+        <td class="row-actions">
+          <button class="btn btn-ghost" (click)="openEdit(t)">Edit</button>
+          <button class="btn btn-danger" (click)="remove(t.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #empty>
+    <p class="empty-state">No transactions match this filter yet. Add your first one above.</p>
+  </ng-template>
+</div>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="cancel()">
+  <div class="card modal" (click)="$event.stopPropagation()">
+    <h3>{{ editingId() ? 'Edit transaction' : 'Add transaction' }}</h3>
+
+    <div class="type-toggle">
+      <button
+        type="button"
+        [class.active]="form.type === 'expense'"
+        (click)="form.type = 'expense'; onTypeChange()"
+      >Expense</button>
+      <button
+        type="button"
+        [class.active]="form.type === 'income'"
+        (click)="form.type = 'income'; onTypeChange()"
+      >Income</button>
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <select [(ngModel)]="form.category">
+        <option *ngFor="let c of categoriesFor(form.type)" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Amount (₹)</label>
+      <input type="number" [(ngModel)]="form.amount" min="1" placeholder="0" />
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" [(ngModel)]="form.date" />
+    </div>
+    <div class="field">
+      <label>Note (optional)</label>
+      <input type="text" [(ngModel)]="form.note" placeholder="e.g. Groceries at BigBasket" />
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </div>
+</div>

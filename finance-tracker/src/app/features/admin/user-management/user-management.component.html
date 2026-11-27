@@ -1,0 +1,45 @@
+<div class="toolbar">
+  <h2>Users ({{ filtered().length }})</h2>
+  <input
+    type="text"
+    class="search-input"
+    placeholder="Search by name or email…"
+    [(ngModel)]="search"
+  />
+</div>
+
+<div class="card">
+  <table *ngIf="filtered().length; else empty">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Joined</th><th>Transactions</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of filtered()">
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ fmt(u.createdAt) }}</td>
+        <td>{{ txCountFor(u.id) }}</td>
+        <td>
+          <button class="btn btn-danger" (click)="requestDelete(u)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #empty>
+    <p class="empty-state">No users match your search.</p>
+  </ng-template>
+</div>
+
+<div class="modal-backdrop" *ngIf="confirmDeleteId()" (click)="cancelDelete()">
+  <div class="card modal" (click)="$event.stopPropagation()">
+    <h3>Remove this user?</h3>
+    <p class="modal-copy">
+      This deletes the account from the platform. Their transactions and budgets stay
+      in local storage but will no longer be reachable through this account.
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="cancelDelete()">Cancel</button>
+      <button class="btn btn-danger" (click)="confirmDelete()">Remove user</button>
+    </div>
+  </div>
+</div>

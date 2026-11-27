@@ -1,0 +1,73 @@
+<div class="toolbar">
+  <h2>Monthly report</h2>
+  <select class="month-select" [(ngModel)]="selectedMonth">
+    <option *ngFor="let m of months" [value]="m.value">{{ m.label }}</option>
+  </select>
+</div>
+
+<div class="summary-grid">
+  <div class="card summary-card">
+    <span class="label">Total income</span>
+    <span class="value" style="color: var(--income)">{{ fmt(totals().income) }}</span>
+  </div>
+  <div class="card summary-card">
+    <span class="label">Total expenses</span>
+    <span class="value" style="color: var(--expense)">{{ fmt(totals().expense) }}</span>
+  </div>
+  <div class="card summary-card">
+    <span class="label">Net savings</span>
+    <span class="value" [style.color]="totals().balance >= 0 ? 'var(--income)' : 'var(--expense)'">
+      {{ fmt(totals().balance) }}
+    </span>
+  </div>
+  <div class="card summary-card">
+    <span class="label">Savings rate</span>
+    <span class="value">{{ savingsRate() }}%</span>
+  </div>
+</div>
+
+<div class="charts-grid">
+  <div class="card chart-card">
+    <h3>Expense breakdown</h3>
+    <div class="chart-box" *ngIf="expenseLabels().length; else noData">
+      <app-chart type="pie" [labels]="expenseLabels()" [data]="expenseValues()"></app-chart>
+    </div>
+    <ng-template #noData><p class="empty">No expenses recorded for this month.</p></ng-template>
+  </div>
+
+  <div class="card insight-card">
+    <h3>Highlights</h3>
+    <ul class="insight-list">
+      <li>
+        <span class="dot"></span>
+        Biggest expense category:
+        <strong *ngIf="topCategory() as top">{{ top.name }} ({{ fmt(top.amount) }})</strong>
+        <strong *ngIf="!topCategory()">No expenses yet</strong>
+      </li>
+      <li><span class="dot"></span> Transactions this month: <strong>{{ transactions().length }}</strong></li>
+      <li>
+        <span class="dot"></span>
+        Status:
+        <strong [style.color]="totals().balance >= 0 ? 'var(--income)' : 'var(--expense)'">
+          {{ totals().balance >= 0 ? 'On track — spending within income' : 'Spending more than you earned' }}
+        </strong>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3 class="table-title">All transactions this month</h3>
+  <table *ngIf="transactions().length; else empty">
+    <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let t of transactions()">
+        <td>{{ t.date | date: 'MMM d, y' }}</td>
+        <td><span [class]="t.type === 'income' ? 'pill pill-income' : 'pill pill-expense'">{{ t.type }}</span></td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.type === 'income' ? '+' : '-' }}{{ fmt(t.amount) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <ng-template #empty><p class="empty-state">No transactions recorded for this month.</p></ng-template>
+</div>

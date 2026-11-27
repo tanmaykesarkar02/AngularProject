@@ -1,0 +1,55 @@
+<div class="toolbar">
+  <div>
+    <h2>{{ monthLabel() }}</h2>
+    <p class="sub">Total budget {{ fmt(totalBudget()) }} · Spent {{ fmt(totalSpent()) }}</p>
+  </div>
+  <button class="btn btn-primary" (click)="openAdd()">+ Set budget</button>
+</div>
+
+<div class="budget-grid" *ngIf="statuses().length; else empty">
+  <div class="card budget-card" *ngFor="let b of statuses()">
+    <div class="budget-top">
+      <span class="budget-cat">{{ b.category }}</span>
+      <button class="btn btn-ghost small" (click)="remove(b.id)">Remove</button>
+    </div>
+    <div class="budget-amounts">
+      <span [style.color]="statusColor(b.percentUsed)">{{ fmt(b.spent) }}</span>
+      <span class="of">of {{ fmt(b.monthlyLimit) }}</span>
+    </div>
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="b.percentUsed > 100 ? 100 : b.percentUsed"
+        [style.background]="statusColor(b.percentUsed)"
+      ></div>
+    </div>
+    <p class="budget-note" [class.over]="b.percentUsed >= 100">
+      {{ b.percentUsed >= 100 ? 'Over budget by ' + fmt(-b.remaining) : fmt(b.remaining) + ' remaining' }}
+    </p>
+  </div>
+</div>
+<ng-template #empty>
+  <div class="card">
+    <p class="empty-state">No budgets set for this month yet. Click "Set budget" to add one per category.</p>
+  </div>
+</ng-template>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="cancel()">
+  <div class="card modal" (click)="$event.stopPropagation()">
+    <h3>Set monthly budget</h3>
+    <div class="field">
+      <label>Category</label>
+      <select [(ngModel)]="form.category">
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Monthly limit (₹)</label>
+      <input type="number" [(ngModel)]="form.monthlyLimit" min="1" placeholder="0" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </div>
+</div>

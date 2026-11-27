@@ -1,0 +1,35 @@
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.toolbar h2 { margin: 0; font-size: 19px; }
+
+.goals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.goal-card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.goal-top { display: flex; justify-content: space-between; align-items: center; }
+.goal-name { font-weight: 700; font-size: 15px; }
+.btn.small { padding: 4px 10px; font-size: 11px; }
+
+.goal-amounts { display: flex; align-items: baseline; gap: 6px; }
+.saved { font-size: 22px; font-weight: 800; color: var(--primary); }
+.of { font-size: 12px; color: var(--text-muted); }
+
+.progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+.goal-footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+.contribute-btn { margin-top: 4px; }
+
+.empty-state { padding: 40px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal { width: 360px; padding: 26px; }
+.modal h3 { margin: 0 0 18px; font-size: 17px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 1000px) {
+  .goals-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .goals-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,59 @@
+<div class="stats-grid">
+  <app-stat-card
+    label="Registered users"
+    [value]="regularUsers().length.toString()"
+    icon="👥"
+  ></app-stat-card>
+  <app-stat-card
+    label="Total transactions"
+    [value]="allTransactions().length.toString()"
+    icon="🧾"
+  ></app-stat-card>
+  <app-stat-card
+    label="Platform income"
+    [value]="fmt(platformIncome())"
+    icon="📥"
+    iconBg="rgba(46,204,113,0.18)"
+    valueColor="var(--income)"
+  ></app-stat-card>
+  <app-stat-card
+    label="Platform expenses"
+    [value]="fmt(platformExpense())"
+    icon="📤"
+    iconBg="rgba(255,107,107,0.18)"
+    valueColor="var(--expense)"
+  ></app-stat-card>
+</div>
+
+<div class="charts-grid">
+  <div class="card chart-card">
+    <h3>Platform activity (last 6 months)</h3>
+    <div class="chart-box">
+      <app-chart
+        type="bar"
+        [labels]="trendLabels()"
+        [datasets]="[
+          { label: 'Income', data: trendIncome(), color: '#2ecc71' },
+          { label: 'Expense', data: trendExpense(), color: '#ff6b6b' }
+        ]"
+      ></app-chart>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Recently joined users</h3>
+    </div>
+    <table *ngIf="recentUsers().length; else noUsers">
+      <thead><tr><th>Name</th><th>Email</th><th>Transactions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let u of recentUsers()">
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ txCountFor(u.id) }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noUsers><p class="empty">No users have signed up yet.</p></ng-template>
+  </div>
+</div>

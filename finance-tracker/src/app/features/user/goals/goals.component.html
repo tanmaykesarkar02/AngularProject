@@ -1,0 +1,64 @@
+<div class="toolbar">
+  <h2>Savings goals</h2>
+  <button class="btn btn-primary" (click)="openAdd()">+ New goal</button>
+</div>
+
+<div class="goals-grid" *ngIf="goals().length; else empty">
+  <div class="card goal-card" *ngFor="let g of goals()">
+    <div class="goal-top">
+      <span class="goal-name">{{ g.name }}</span>
+      <button class="btn btn-danger small" (click)="remove(g.id)">Delete</button>
+    </div>
+    <div class="goal-amounts">
+      <span class="saved">{{ fmt(g.savedAmount) }}</span>
+      <span class="of">of {{ fmt(g.targetAmount) }}</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="percent(g.savedAmount, g.targetAmount)"></div>
+    </div>
+    <div class="goal-footer">
+      <span>{{ percent(g.savedAmount, g.targetAmount) }}% funded</span>
+      <span>{{ daysLeft(g.deadline) }} days left</span>
+    </div>
+    <button class="btn btn-ghost contribute-btn" (click)="openContribute(g.id)">Add contribution</button>
+  </div>
+</div>
+<ng-template #empty>
+  <div class="card"><p class="empty-state">No savings goals yet. Create one to start tracking progress.</p></div>
+</ng-template>
+
+<div class="modal-backdrop" *ngIf="showForm()" (click)="cancel()">
+  <div class="card modal" (click)="$event.stopPropagation()">
+    <h3>New savings goal</h3>
+    <div class="field">
+      <label>Goal name</label>
+      <input type="text" [(ngModel)]="form.name" placeholder="e.g. New laptop" />
+    </div>
+    <div class="field">
+      <label>Target amount (₹)</label>
+      <input type="number" [(ngModel)]="form.targetAmount" min="1" placeholder="0" />
+    </div>
+    <div class="field">
+      <label>Target date</label>
+      <input type="date" [(ngModel)]="form.deadline" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" (click)="save()">Create goal</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="contributeTarget()" (click)="cancel()">
+  <div class="card modal" (click)="$event.stopPropagation()">
+    <h3>Add contribution</h3>
+    <div class="field">
+      <label>Amount (₹) — use a negative number to withdraw</label>
+      <input type="number" [(ngModel)]="contributeAmount" placeholder="0" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" (click)="confirmContribute()">Save</button>
+    </div>
+  </div>
+</div>

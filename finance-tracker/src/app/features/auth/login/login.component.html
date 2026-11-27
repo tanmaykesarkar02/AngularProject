@@ -1,0 +1,55 @@
+<div class="auth-page">
+  <div class="auth-panel card">
+    <div class="brand">
+      <span class="brand-mark">₹</span>
+      <span class="brand-text">FinTrack</span>
+    </div>
+    <p class="tagline">Track income, plan budgets, hit your savings goals.</p>
+
+    <div class="tabs">
+      <button class="tab" [class.active]="mode() === 'login'" (click)="setMode('login')">Log in</button>
+      <button class="tab" [class.active]="mode() === 'register'" (click)="setMode('register')">Sign up</button>
+    </div>
+
+    <form (ngSubmit)="submit()">
+      <div class="field" *ngIf="mode() === 'register'">
+        <label>Full name</label>
+        <input type="text" [(ngModel)]="name" name="name" placeholder="Jane Doe" />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" />
+      </div>
+
+      <p class="error" *ngIf="error()">{{ error() }}</p>
+
+      <button type="submit" class="btn btn-primary submit-btn">
+        {{ mode() === 'login' ? 'Log in' : 'Create account' }}
+      </button>
+    </form>
+
+    <div class="demo-box" *ngIf="mode() === 'login'">
+      <span>Try a demo account:</span>
+      <div class="demo-buttons">
+        <button class="btn btn-ghost" type="button" (click)="fillDemo('user')">Demo user</button>
+        <button class="btn btn-ghost" type="button" (click)="fillDemo('admin')">Demo admin</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-hero">
+    <h2>Personal Finance & Expense Tracker</h2>
+    <ul>
+      <li>📊 Income & expense tracking</li>
+      <li>🎯 Budget planning per category</li>
+      <li>📅 Monthly reports</li>
+      <li>💰 Savings goals</li>
+      <li>📈 Visual charts</li>
+    </ul>
+    <p class="hint">No backend required — everything runs in your browser and is saved locally.</p>
+  </div>
+</div>

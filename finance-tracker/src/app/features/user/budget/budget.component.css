@@ -1,0 +1,35 @@
+.toolbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.toolbar h2 { margin: 0; font-size: 19px; }
+.sub { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
+
+.budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.budget-card { padding: 18px; }
+.budget-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.budget-cat { font-weight: 700; font-size: 14px; }
+.btn.small { padding: 4px 10px; font-size: 11px; }
+
+.budget-amounts { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; font-size: 20px; font-weight: 800; }
+.of { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+.progress-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.progress-fill { height: 100%; border-radius: 999px; transition: width .3s ease; }
+
+.budget-note { margin: 0; font-size: 12px; color: var(--text-muted); }
+.budget-note.over { color: var(--expense); font-weight: 600; }
+
+.empty-state { padding: 40px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.modal { width: 360px; padding: 26px; }
+.modal h3 { margin: 0 0 18px; font-size: 17px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 1000px) {
+  .budget-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .budget-grid { grid-template-columns: 1fr; }
+}

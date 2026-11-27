@@ -1,0 +1,97 @@
+<div class="stats-grid">
+  <app-stat-card
+    label="Income this month"
+    [value]="fmt(totals().income)"
+    icon="📥"
+    iconBg="rgba(46,204,113,0.18)"
+    valueColor="var(--income)"
+  ></app-stat-card>
+  <app-stat-card
+    label="Expenses this month"
+    [value]="fmt(totals().expense)"
+    icon="📤"
+    iconBg="rgba(255,107,107,0.18)"
+    valueColor="var(--expense)"
+  ></app-stat-card>
+  <app-stat-card
+    label="Balance"
+    [value]="fmt(totals().balance)"
+    icon="🏦"
+    [valueColor]="totals().balance >= 0 ? 'var(--income)' : 'var(--expense)'"
+  ></app-stat-card>
+  <app-stat-card
+    label="Active goals"
+    [value]="goals().length.toString()"
+    icon="🎯"
+  ></app-stat-card>
+</div>
+
+<div class="charts-grid">
+  <div class="card chart-card">
+    <h3>Income vs Expense (last 6 months)</h3>
+    <div class="chart-box">
+      <app-chart
+        type="bar"
+        [labels]="trendLabels()"
+        [datasets]="[
+          { label: 'Income', data: trendIncome(), color: '#2ecc71' },
+          { label: 'Expense', data: trendExpense(), color: '#ff6b6b' }
+        ]"
+      ></app-chart>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h3>Spending by category</h3>
+    <div class="chart-box" *ngIf="categoryLabels().length; else noExpense">
+      <app-chart type="doughnut" [labels]="categoryLabels()" [data]="categoryValues()"></app-chart>
+    </div>
+    <ng-template #noExpense>
+      <p class="empty">No expenses recorded this month yet.</p>
+    </ng-template>
+  </div>
+</div>
+
+<div class="bottom-grid">
+  <div class="card">
+    <div class="card-header">
+      <h3>Recent transactions</h3>
+      <a routerLink="/user/transactions" class="link">View all</a>
+    </div>
+    <table *ngIf="recent().length; else noTx">
+      <thead>
+        <tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of recent()">
+          <td>{{ t.date | date: 'MMM d' }}</td>
+          <td>{{ t.category }}</td>
+          <td>{{ t.note || '—' }}</td>
+          <td>
+            <span [class]="t.type === 'income' ? 'pill pill-income' : 'pill pill-expense'">
+              {{ t.type === 'income' ? '+' : '-' }}{{ fmt(t.amount) }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noTx><p class="empty">No transactions yet.</p></ng-template>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Savings goals</h3>
+      <a routerLink="/user/goals" class="link">View all</a>
+    </div>
+    <div class="goal-row" *ngFor="let g of goals()">
+      <div class="goal-info">
+        <span>{{ g.name }}</span>
+        <span class="goal-amount">{{ fmt(g.savedAmount) }} / {{ fmt(g.targetAmount) }}</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="goalPercent(g.savedAmount, g.targetAmount)"></div>
+      </div>
+    </div>
+    <p class="empty" *ngIf="!goals().length">No savings goals yet.</p>
+  </div>
+</div>
